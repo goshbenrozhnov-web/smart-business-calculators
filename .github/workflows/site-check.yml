@@ -16,6 +16,7 @@ jobs:
         run: |
           node --check app.js
           node --check i18n.js
+          node --check currency-converter.js
       - name: Exercise representative calculator formulas
         run: |
           node --input-type=module <<'NODE'
@@ -62,14 +63,14 @@ jobs:
           const links = [...html.matchAll(/href="calculators\/([a-z0-9-]+)\.html"/g)].map(m => m[1]).filter(id => id !== "index");
           const languages = (i18n.match(/label:"/g) || []).length;
           const checks = [
-            ["51 unique calculator definitions", ids.length === 51 && new Set(ids).size === 51],
-            ["all calculator landing pages exist", ids.every(id => existsSync("calculators/" + id + ".html"))],
+            ["52 unique calculator definitions", ids.length === 52 && new Set(ids).size === 52],
+            ["all calculator pages and converter page exist", ids.every(id => id === "currency-converter" ? existsSync("currency-converter.html") : existsSync("calculators/" + id + ".html"))],
             ["51 static homepage calculator links", links.length === 51 && new Set(links).size === 51],
             ["11 language choices including Russian", languages === 11 && i18n.includes('ru:{label:"Русский",locale:"ru-RU"')],
             ["responsive stylesheet is present", css.includes(":root{") && css.includes("@media(max-width:760px)") && !css.startsWith("[object Object]")],
             ["Netlify contact form is static and marked for detection", contact.includes("data-netlify=\"true\"") && contact.includes("name=\"contact\"") && contact.includes("name=\"form-name\"")],
             ["Netlify spam honeypot exists", contact.includes("netlify-honeypot=\"bot-field\"") && contact.includes("name=\"bot-field\"")],
-            ["sitemap includes all 61 expected URLs", (sitemap.match(/<url>/g) || []).length === 61],
+            ["sitemap includes all 62 expected URLs", (sitemap.match(/<url>/g) || []).length === 62 && sitemap.includes("/currency-converter.html")],
             ["robots.txt references sitemap", robots.includes("/sitemap.xml")],
             ["calculator deep links and edge-case guards exist", app.includes("deepLink=location.hash") && app.includes("Payment too low") && app.includes("Not defined")]
           ];
@@ -90,12 +91,15 @@ jobs:
           const missingNames = tools.filter(([, ,name]) => !i18n.includes(JSON.stringify(name) + ":"));
           const missingDescriptions = tools.filter(([, , ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
           const missingFields = fields.filter(label => !i18n.includes(JSON.stringify(label) + ":"));
-          const landingPages = tools.map(([,id]) => readFileSync("calculators/" + id + ".html", "utf8"));
+          const landingPages = tools.filter(([,id]) => id !== "currency-converter").map(([,id]) => readFileSync("calculators/" + id + ".html", "utf8"));
+          const converterPage = readFileSync("currency-converter.html", "utf8");
+          const converterScript = readFileSync("currency-converter.js", "utf8");
           const checks = [
-            ["Russian dictionary covers every calculator name", tools.length === 51 && missingNames.length === 0],
+            ["Russian dictionary covers all 52 tool names", tools.length === 52 && missingNames.length === 0],
             ["Russian dictionary covers every calculator description", missingDescriptions.length === 0],
             ["Russian dictionary covers every calculator form label", fields.length >= 90 && missingFields.length === 0],
-            ["All 51 calculator pages load the localization script", landingPages.length === 51 && landingPages.every(page => page.includes("../i18n.js"))],
+            ["All 51 calculator landing pages load the localization script", landingPages.length === 51 && landingPages.every(page => page.includes("../i18n.js"))],
+            ["Currency converter is localized and uses live reference-rate endpoint", converterPage.includes("currency-converter.js") && converterScript.includes("api.frankfurter.dev/v2/rate/") && converterScript.includes("Intl.DisplayNames")],,
             ["Dynamic calculator cards and forms use translations", app.includes("t(c.name)") && app.includes("lab.textContent=t(label)") && app.includes("t(result.caption)")],
             ["Changing language preserves open calculator values", app.includes("Object.entries(saved)") && app.includes("smartcalc:languagechange")],
             ["Search matches localized calculator names and descriptions", app.includes("t(c.name)+\" \"+t(c.desc)")],
@@ -103,7 +107,7 @@ jobs:
             ["RTL is limited to Arabic and Urdu", i18n.includes('ar:{label:"العربية",locale:"ar",dir:"rtl"') && i18n.includes('ur:{label:"اردو",locale:"ur-PK",dir:"rtl"')],
             ["Desktop animations are pointer-gated", i18n.includes('(hover:hover) and (pointer:fine)') && css.includes('(hover:hover) and (pointer:fine)')],
             ["Reduced-motion preference is respected", i18n.includes("prefers-reduced-motion: reduce") && css.includes("@media(prefers-reduced-motion:reduce)")],
-            ["Responsive breakpoints include compact mobile widths", css.includes("@media(max-width:760px)") && css.includes("@media(max-width:420px)") && css.includes("@media(max-width:360px)")],
+            ["Responsive breakpoints include compact mobile widths", css.includes("@media(max-width:760px)") && css.includes("@media(max-width:420px)") && css.includes("@media(max-width:360px)") && css.includes(".converter-page")],
             ["Keyboard focus and skip navigation are visible", css.includes(":focus-visible") && css.includes(".skip-link") && html.includes("href=\"#main-content\"")],
             ["Calculator result is announced accessibly", html.includes("aria-live=\"polite\"") && html.includes("aria-atomic=\"true\"")]
           ];
