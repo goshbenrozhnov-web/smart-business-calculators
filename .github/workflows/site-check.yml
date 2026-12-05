@@ -90,10 +90,12 @@ jobs:
           const missingNames = tools.filter(([, ,name]) => !i18n.includes(JSON.stringify(name) + ":"));
           const missingDescriptions = tools.filter(([, , ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
           const missingFields = fields.filter(label => !i18n.includes(JSON.stringify(label) + ":"));
+          const landingPages = tools.map(([id]) => readFileSync("calculators/" + id + ".html", "utf8"));
           const checks = [
             ["Russian dictionary covers every calculator name", tools.length === 51 && missingNames.length === 0],
             ["Russian dictionary covers every calculator description", missingDescriptions.length === 0],
             ["Russian dictionary covers every calculator form label", fields.length >= 90 && missingFields.length === 0],
+            ["All 51 calculator pages load the localization script", landingPages.length === 51 && landingPages.every(page => page.includes("../i18n.js"))],
             ["Dynamic calculator cards and forms use translations", app.includes("t(c.name)") && app.includes("lab.textContent=t(label)") && app.includes("t(result.caption)")],
             ["Changing language preserves open calculator values", app.includes("Object.entries(saved)") && app.includes("smartcalc:languagechange")],
             ["Search matches localized calculator names and descriptions", app.includes("t(c.name)+\" \"+t(c.desc)")],
@@ -101,7 +103,9 @@ jobs:
             ["RTL is limited to Arabic and Urdu", i18n.includes('ar:{label:"العربية",locale:"ar",dir:"rtl"') && i18n.includes('ur:{label:"اردو",locale:"ur-PK",dir:"rtl"')],
             ["Desktop animations are pointer-gated", i18n.includes('(hover:hover) and (pointer:fine)') && css.includes('(hover:hover) and (pointer:fine)')],
             ["Reduced-motion preference is respected", i18n.includes("prefers-reduced-motion: reduce") && css.includes("@media(prefers-reduced-motion:reduce)")],
-            ["Responsive breakpoints include compact mobile widths", css.includes("@media(max-width:760px)") && css.includes("@media(max-width:420px)") && css.includes("@media(max-width:360px)")]
+            ["Responsive breakpoints include compact mobile widths", css.includes("@media(max-width:760px)") && css.includes("@media(max-width:420px)") && css.includes("@media(max-width:360px)")],
+            ["Keyboard focus and skip navigation are visible", css.includes(":focus-visible") && css.includes(".skip-link") && html.includes("href=\"#main-content\"")],
+            ["Calculator result is announced accessibly", html.includes("aria-live=\"polite\"") && html.includes("aria-atomic=\"true\"")]
           ];
           for (const [name, ok] of checks) console.log((ok ? "PASS" : "FAIL") + " — " + name);
           if (checks.some(([, ok]) => !ok)) process.exit(1);
