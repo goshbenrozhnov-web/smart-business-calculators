@@ -1,4 +1,4 @@
-/* Core SmartCalc Hub UI localization. Long-form calculator articles remain English. */
+/* Shared SmartCalc Hub localization: interface, Russian calculator guidance, guides and site pages. */
 (()=>{"use strict";
 const languageCaption={en:"Language",es:"Idioma","zh-CN":"语言",hi:"भाषा",ar:"اللغة",fr:"Langue",bn:"ভাষা",pt:"Idioma",id:"Bahasa",ur:"زبان",ru:"Язык"};const currencyCaption={en:"Currency",es:"Moneda","zh-CN":"货币",hi:"मुद्रा",ar:"العملة",fr:"Devise",bn:"মুদ্রা",pt:"Moeda",id:"Mata uang",ur:"کرنسی",ru:"Валюта отображения"};
 const packs={
