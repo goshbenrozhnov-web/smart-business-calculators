@@ -2,44 +2,42 @@
 
 **Smart tools. Better decisions.**
 
-A responsive static website for free finance, business, salary and e-commerce calculators.
+Responsive, static-first site for finance, business, salary and e-commerce calculators.
 
 ## Included
-- 51 interactive calculators across four categories
-- 51 individual calculator landing pages with unique metadata, formulas, related-tool links and SoftwareApplication structured data
-- A crawlable directory linking all calculator pages
-- Search, popular tools, category browsing, recently used tools and responsive calculator dialogs
-- Client-side calculations, breakdowns, copyable results and selectable display currency (no FX conversion)
-- About, contact, privacy and terms pages
-- Three educational guides with direct calculator links
-- Mobile navigation, keyboard shortcut (Ctrl/Cmd + K), reduced-motion support and accessible labels
-- No framework, build step, account system or server-side runtime dependency
-
-## Local preview
-Open `index.html` in a modern browser or serve the directory with any static HTTP server.
+- 51 interactive calculators across four categories and 51 crawlable calculator landing pages.
+- Static links to all tools in homepage HTML, so the catalogue remains discoverable without JavaScript.
+- Search, category browsing, recently used tools, calculation breakdowns and copyable results.
+- Core interface language choices: English, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu. Long-form calculator articles remain English in this release.
+- Locale-aware number and currency formatting. Changing display currency changes formatting only; it does not convert FX rates.
+- Netlify Forms contact page, About, Privacy, Terms, sitemap, robots.txt and basic security headers.
 
 ## Netlify deployment
-- Build command: leave empty
-- Publish directory: `.`
-- Production branch: `main`
+Use branch `main`, leave Base directory and Build command empty, and set Publish directory to `.`. The included `netlify.toml` repeats the publish setting.
 
-## Before launch
-1. Configure the production domain, then add canonical URLs, final Open Graph URLs and a domain-specific `sitemap.xml`.
-2. Replace the contact-page placeholder with a monitored business email.
-3. Review the privacy policy and terms against the actual operator, hosting, analytics, advertising, consent tools and target jurisdictions.
-4. Configure consent management where required before activating non-essential tracking or personalized advertising.
-5. Test every calculator against independently verified examples and relevant local rules.
-6. Add original, useful editorial content and apply to an ad network only when the site is ready. Approval and revenue are not guaranteed.
+Enable **Form detection** in the Netlify site dashboard. After deploy, confirm the `contact` form appears under **Forms**, then add an email notification in the form notification settings if you want submissions delivered to an inbox.
+
+## Domain change
+The current canonical URLs and sitemap use `https://smartcalc-hub-tools.netlify.app`. When connecting a custom domain, update canonical links, `robots.txt`, `sitemap.xml` and this README to use the new HTTPS domain.
+
+## Before monetization
+1. Add the real operator/business identity and a monitored privacy contact channel where required.
+2. Review the Privacy Policy and Terms for the operator's country, target markets and actual Netlify account settings.
+3. Configure consent management before activating analytics or personalized advertising where required.
+4. Add original translated editorial content; this release localizes the core interface, not every calculator article.
+5. Apply to an advertising network only after the site is ready. Approval and revenue are not guaranteed.
 
 ## Calculation scope
-Currency is currently displayed in USD. Tax, payroll, VAT, mortgage, loan and investment tools use simplified assumptions and are not jurisdiction-specific professional calculators. Results are informational estimates, not financial, tax, legal or accounting advice.
+Tools use simplified assumptions and provide informational estimates. Tax, payroll, VAT, mortgage, loan and investment rules vary by jurisdiction. Results are not financial, tax, legal, accounting or investment advice.
 
 ## Structure
-- `index.html` — homepage and calculator experience
-- `styles.css` — visual system and responsive layout
+- `index.html` — homepage and interactive calculator experience
 - `app.js` — calculator catalogue, inputs and formulas
+- `i18n.js` — interface translations and language selector
+- `styles.css` — visual system and responsive layout
+- `calculators/` — calculator landing pages and directory
 - `guides/` — educational articles
-- `about.html`, `contact.html`, `privacy.html`, `terms.html` — information and trust pages
+- `contact.html` / `contact-success.html` — Netlify Forms flow
+- `netlify.toml`, `_headers`, `robots.txt`, `sitemap.xml` — deployment and SEO
 
-## License
-No open-source license has been added. All rights reserved by the project owner unless a separate license is published.
+No open-source license is included. All rights reserved by the project owner unless a separate license is published.
