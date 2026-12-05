@@ -33,6 +33,7 @@ function setStatus(message,kind=""){
   statusEl.dataset.state=kind;
 }
 function showSameCurrency(){
+  refreshBtn.disabled=false;refreshBtn.classList.remove("is-loading");
   currentRate=1;currentDate=new Date().toISOString().slice(0,10);currentPair=fromEl.value+"/"+toEl.value;
   rateLine.textContent="1 "+fromEl.value+" = 1 "+toEl.value;
   dateLine.textContent=t("Reference rate as of")+" "+t("Same currency");
@@ -72,7 +73,7 @@ async function getRate(from,to,force=false){
   const pair=from+"/"+to;
   if(from===to){showSameCurrency();return}
   const id=++requestNumber;
-  currentRate=null;currentPair=pair;copyBtn.disabled=true;
+  currentRate=null;currentPair=pair;copyBtn.disabled=true;out.textContent="—";rateLine.textContent=t("Loading exchange rate…");dateLine.textContent=t("Reference rate as of")+" —";lastOutput="";
   setStatus(t("Loading exchange rate…"),"loading");
   if(!force){
     const cached=readCache(from,to);
