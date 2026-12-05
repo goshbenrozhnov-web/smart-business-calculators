@@ -4,7 +4,7 @@
 if (typeof document !== "undefined" && document.head) {
   const yandexAds = [
     { src: "https://yandex.ru/ads/system/context.js" },
-    { src: "https://yandex.ru/ads/system/ap-loader.js", pageId: "20592104" }
+    { src: "https://yandex.ru/ads/system/ap-loader.js", pageId: "20595230" }
   ];
   for (const item of yandexAds) {
     if (document.querySelector('script[src="' + item.src + '"]')) continue;
