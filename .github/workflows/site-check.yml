@@ -100,7 +100,7 @@ jobs:
             ["Russian dictionary covers every calculator form label", fields.length >= 90 && missingFields.length === 0],
             ["All 51 calculator landing pages load the localization script", landingPages.length === 51 && landingPages.every(page => page.includes("../i18n.js"))],
             ["Currency converter is localized and uses live reference-rate endpoint", converterPage.includes("currency-converter.js") && converterScript.includes("api.frankfurter.dev/v2/rate/") && converterScript.includes("Intl.DisplayNames")],
-            ["Currency converter supports 25 popular currencies", (converterScript.match(/\\[\\\"[A-Z]{3}\\\",\\\"/g) || []).length === 25],
+            ["Currency converter supports 25 popular currencies", (converterScript.match(/"[A-Z]{3}","[A-Za-z ]+"/g) || []).length === 25],
             ["Currency reference rates are cached for 15 minutes", converterScript.includes("const CACHE_TTL=15*60*1000") && converterScript.includes("sessionStorage")],
             ["Currency converter validates responses and handles failures", converterScript.includes("if(!response.ok)") && converterScript.includes("Could not load the exchange rate")],
             ["Currency converter shows reference date and bank-rate disclaimer", converterScript.includes("currentDate") && converterPage.includes("Actual transaction rates may include spreads and fees")],
