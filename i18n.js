@@ -49,7 +49,7 @@ function translate(s,lang){
     if(m)return "Открыть "+translate(m[1],lang)+(m[2]?" "+m[2]:"");
     const suffix=" | Free Online Calculator | SmartCalc Hub";
     if(s.endsWith(suffix))return translate(s.slice(0,-suffix.length),lang)+" | Бесплатный онлайн-калькулятор | SmartCalc Hub";
-    m=s.match(/^Open the interactive (.+? Calculator) and adjust the inputs to see how your result changes\.$/);
+    m=s.match(/^Open the interactive (.+?) and adjust the inputs to see how your result changes\.$/);
     if(m)return "Откройте интерактивный "+translate(m[1],lang)+" и меняйте значения, чтобы увидеть, как меняется результат.";
     let out=s;
     const keys=Object.keys(map).filter(k=>k.length>=4&&map[k]!==k).sort((a,b)=>b.length-a.length);
