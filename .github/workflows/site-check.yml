@@ -99,7 +99,7 @@ jobs:
             ["Russian dictionary covers every calculator description", missingDescriptions.length === 0],
             ["Russian dictionary covers every calculator form label", fields.length >= 90 && missingFields.length === 0],
             ["All 51 calculator landing pages load the localization script", landingPages.length === 51 && landingPages.every(page => page.includes("../i18n.js"))],
-            ["Currency converter is localized and uses live reference-rate endpoint", converterPage.includes("currency-converter.js") && converterScript.includes("api.frankfurter.dev/v2/rate/") && converterScript.includes("Intl.DisplayNames")],,
+            ["Currency converter is localized and uses live reference-rate endpoint", converterPage.includes("currency-converter.js") && converterScript.includes("api.frankfurter.dev/v2/rate/") && converterScript.includes("Intl.DisplayNames")],
             ["Dynamic calculator cards and forms use translations", app.includes("t(c.name)") && app.includes("lab.textContent=t(label)") && app.includes("t(result.caption)")],
             ["Changing language preserves open calculator values", app.includes("Object.entries(saved)") && app.includes("smartcalc:languagechange")],
             ["Search matches localized calculator names and descriptions", app.includes("t(c.name)+\" \"+t(c.desc)")],
