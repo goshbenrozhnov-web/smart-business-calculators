@@ -76,3 +76,33 @@ jobs:
           for (const [name, ok] of checks) console.log((ok ? "PASS" : "FAIL") + " — " + name);
           if (checks.some(([, ok]) => !ok)) process.exit(1);
           NODE
+
+      - name: Validate localization and responsive behavior
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const app = readFileSync("app.js", "utf8");
+          const i18n = readFileSync("i18n.js", "utf8");
+          const html = readFileSync("index.html", "utf8");
+          const css = readFileSync("styles.css", "utf8");
+          const tools = [...app.matchAll(/\\{id:"([^"]+)",name:"([^"]+)",category:"[^"]+",icon:"[^"]+",desc:"([^"]+)"/g)];
+          const fields = [...new Set([...app.matchAll(/\\["[^"]+","([^"]+)","(?:number|text)"/g)].map(m => m[1]))];
+          const missingNames = tools.filter(([,name]) => !i18n.includes(JSON.stringify(name) + ":"));
+          const missingDescriptions = tools.filter(([, ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
+          const missingFields = fields.filter(label => !i18n.includes(JSON.stringify(label) + ":"));
+          const checks = [
+            ["Russian dictionary covers every calculator name", tools.length === 51 && missingNames.length === 0],
+            ["Russian dictionary covers every calculator description", missingDescriptions.length === 0],
+            ["Russian dictionary covers every calculator form label", fields.length >= 90 && missingFields.length === 0],
+            ["Dynamic calculator cards and forms use translations", app.includes("t(c.name)") && app.includes("lab.textContent=t(label)") && app.includes("t(result.caption)")],
+            ["Changing language preserves open calculator values", app.includes("Object.entries(saved)") && app.includes("smartcalc:languagechange")],
+            ["Search matches localized calculator names and descriptions", app.includes("t(c.name)+\" \"+t(c.desc)")],
+            ["Russian homepage copy and currency labels are translated", i18n.includes("ruHomepageTranslations") && i18n.includes("currencyCaption")],
+            ["RTL is limited to Arabic and Urdu", i18n.includes('ar:{label:"العربية",locale:"ar",dir:"rtl"') && i18n.includes('ur:{label:"اردو",locale:"ur-PK",dir:"rtl"')],
+            ["Desktop animations are pointer-gated", i18n.includes('(hover:hover) and (pointer:fine)') && css.includes('(hover:hover) and (pointer:fine)')],
+            ["Reduced-motion preference is respected", i18n.includes("prefers-reduced-motion: reduce") && css.includes("@media(prefers-reduced-motion:reduce)")],
+            ["Responsive breakpoints include compact mobile widths", css.includes("@media(max-width:760px)") && css.includes("@media(max-width:420px)") && css.includes("@media(max-width:360px)")]
+          ];
+          for (const [name, ok] of checks) console.log((ok ? "PASS" : "FAIL") + " — " + name);
+          if (checks.some(([, ok]) => !ok)) process.exit(1);
+          NODE
