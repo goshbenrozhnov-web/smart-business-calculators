@@ -16,6 +16,65 @@ jobs:
         run: |
           node --check app.js
           node --check i18n.js
+      - name: Exercise representative calculator formulas
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { runInNewContext } from 'node:vm';
+          const source = readFileSync('app.js', 'utf8');
+          const start = source.indexOf('function calc(type,v){');
+          const end = source.indexOf('function makeToolCard', start);
+          if (start < 0 || end < 0) throw new Error('Could not isolate calc engine');
+          const calc = runInNewContext(source.slice(start, end) + ';calc', { fmt: (n,d=2) => Number(n).toFixed(d), money: n => '
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          const app = readFileSync('app.js', 'utf8');
+          const i18n = readFileSync('i18n.js', 'utf8');
+          const html = readFileSync('index.html', 'utf8');
+          const css = readFileSync('styles.css', 'utf8');
+          const contact = readFileSync('contact.html', 'utf8');
+          const sitemap = readFileSync('sitemap.xml', 'utf8');
+          const robots = readFileSync('robots.txt', 'utf8');
+          const ids = [...app.matchAll(/\{id:"([^"]+)",name:"/g)].map(m => m[1]);
+          const links = [...html.matchAll(/href="calculators\/([a-z0-9-]+)\.html"/g)].map(m => m[1]).filter(id => id !== "index");
+          const languages = (i18n.match(/label:"/g) || []).length;
+          const checks = [
+            ['51 unique calculator definitions', ids.length === 51 && new Set(ids).size === 51],
+            ['all calculator landing pages exist', ids.every(id => existsSync(`calculators/${id}.html`))],
+            ['51 static homepage calculator links', links.length === 51 && new Set(links).size === 51],
+            ['10 language choices', languages === 10],
+            ['responsive stylesheet is present', css.includes(':root{') && css.includes('@media(max-width:760px)') && !css.startsWith('[object Object]')],
+            ['Netlify contact form is static and marked for detection', contact.includes('data-netlify="true"') && contact.includes('name="contact"') && contact.includes('name="form-name"')],
+            ['Netlify spam honeypot exists', contact.includes('netlify-honeypot="bot-field"') && contact.includes('name="bot-field"')],
+            ['sitemap includes all 61 expected URLs', (sitemap.match(/<url>/g) || []).length === 61],
+            ['robots.txt references sitemap', robots.includes('/sitemap.xml')],
+            ['calculator deep links and edge-case guards exist', app.includes('deepLink=location.hash') && app.includes('Payment too low') && app.includes('Not defined')]
+          ];
+          for (const [name, ok] of checks) {
+            console.log(`${ok ? 'PASS' : 'FAIL'} — ${name}`);
+          }
+          if (checks.some(([, ok]) => !ok)) process.exit(1);
+          NODE
+ + Number(n).toFixed(2) });
+          const tests = [
+            ['margin', calc('margin',{revenue:10000,costs:6500}).raw, 35],
+            ['markup', calc('markup',{cost:40,markup:50}).raw, 20],
+            ['break-even', calc('breakeven',{fixed:5000,price:50,variable:20}).primary, '167 units'],
+            ['loan payment', Math.round(calc('loan',{principal:20000,rate:7,years:5}).raw*100)/100, 396.02],
+            ['average', calc('average',{values:'12, 18, 25, 30'}).raw, 21.25],
+            ['zero-base percentage change', calc('pctchange',{old:0,new:20}).primary, 'Not defined'],
+            ['empty average input', calc('average',{values:'  '}).primary, 'Enter values'],
+            ['payment below monthly interest', calc('debt',{balance:10000,rate:12,payment:50}).primary, 'Payment too low'],
+            ['zero ad-spend ROAS', calc('roas',{spend:0,revenue:1200}).primary, 'Not defined'],
+            ['zero visitor conversion rate', calc('conversion',{visitors:0,conversions:0}).primary, 'Not defined']
+          ];
+          for (const [name,actual,expected] of tests) {
+            const pass = typeof expected === 'number' ? Math.abs(actual-expected) < 0.01 : actual === expected;
+            console.log((pass ? 'PASS' : 'FAIL') + ' — ' + name + ': ' + actual);
+            if (!pass) process.exitCode = 1;
+          }
+          NODE
       - name: Validate catalogue, languages, SEO and contact form
         run: |
           node --input-type=module <<'NODE'
