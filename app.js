@@ -164,7 +164,7 @@ const add=(label,val)=>rows.push([label,val]);
 switch(type){
 case"margin":if(v.revenue===0){primary="Not defined";caption="Profit margin requires revenue above zero.";}else{value=(v.revenue-v.costs)/v.revenue*100;primary=fmt(value)+"%";caption="of your revenue remains as profit.";}add("Profit",money(v.revenue-v.costs));add("Revenue",money(v.revenue));add("Costs",money(v.costs));break;
 case"markup":value=v.cost?(v.markup/100)*v.cost:0;primary=money(v.cost+value);caption="suggested selling price.";add("Markup amount",money(value));add("Markup rate",fmt(v.markup)+"%");break;
-case"breakeven":value=v.price>v.variable?v.fixed/(v.price-v.variable):0;primary=v.price>v.variable?fmt(Math.ceil(value))+" units":"Not reachable";caption="units to cover fixed costs.";add("Contribution per unit",money(v.price-v.variable));add("Break-even revenue",money(value*v.price));break;
+case"breakeven":value=v.price>v.variable?v.fixed/(v.price-v.variable):0;primary=v.price>v.variable?fmt(Math.ceil(value),0)+" units":"Not reachable";caption="units to cover fixed costs.";add("Contribution per unit",money(v.price-v.variable));add("Break-even revenue",money(value*v.price));break;
 case"gross":value=v.revenue-v.cogs;primary=money(value);caption="gross profit.";add("Gross margin",v.revenue===0?"Not defined":fmt(value/v.revenue*100)+"%");add("Cost of goods sold",money(v.cogs));break;
 case"netprofit":value=v.revenue-v.expenses;primary=money(value);caption="net profit (or loss).";add("Net margin",v.revenue===0?"Not defined":fmt(value/v.revenue*100)+"%");add("Total expenses",money(v.expenses));break;
 case"revenue":value=v.price*v.quantity;primary=money(value);caption="estimated sales revenue.";add("Units sold",fmt(v.quantity));add("Price per unit",money(v.price));break;
