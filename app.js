@@ -1,3 +1,4 @@
+const t=s=>window.SmartCalcI18n?.t(s)||s;
 const calculators=[
 {id:"profit-margin",name:"Profit Margin Calculator",category:"Business",icon:"%",desc:"See what percentage of your revenue is left as profit.",popular:100,type:"margin"},
 {id:"markup",name:"Markup Calculator",category:"Business",icon:"↗",desc:"Calculate your selling price and markup from cost.",popular:96,type:"markup"},
