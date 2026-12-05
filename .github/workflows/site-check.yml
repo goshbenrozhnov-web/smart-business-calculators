@@ -139,13 +139,13 @@ jobs:
           const privacy = readFileSync("privacy.html", "utf8");
           const scriptConfigured = i18n.includes("https://yandex.ru/ads/system/context.js")
             && i18n.includes("https://yandex.ru/ads/system/ap-loader.js")
-            && i18n.includes('pageId: "20592104"')
+            && i18n.includes('pageId: "20595230"')
             && i18n.includes("document.head.appendChild(script)");
           const missingLocalization = pages.filter(path => {
             const html = readFileSync(path, "utf8");
             return !/src=["'][^"']*i18n\.js["']/.test(html);
           });
-          const privacyDisclosed = privacy.includes("Yandex Advertising Network") && privacy.includes("20592104");
+          const privacyDisclosed = privacy.includes("Yandex Advertising Network") && privacy.includes("20595230");
           console.log((scriptConfigured ? "PASS" : "FAIL") + " — Yandex context and Autoplacement scripts configured");
           console.log((pages.length > 0 && missingLocalization.length === 0 ? "PASS" : "FAIL") + " — shared ad/localization loader is included on all " + pages.length + " HTML pages");
           console.log((privacyDisclosed ? "PASS" : "FAIL") + " — privacy policy discloses Yandex advertising");
