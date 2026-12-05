@@ -239,3 +239,11 @@ html[dir=rtl] body{direction:rtl}
 html[dir=rtl] .content-page{text-align:right}
 html[dir=rtl] .content-page ul{padding-right:22px;padding-left:0}
 html[dir=rtl] .site-header,html[dir=rtl] .header-actions,html[dir=rtl] .footer-bottom{direction:rtl}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.motion-enabled .hero-content,.motion-enabled .hero-visual,.motion-enabled .search-heading,.motion-enabled .tool-card,.motion-enabled .category-card,.motion-enabled .feature-visual,.motion-enabled .feature-copy,.motion-enabled .guide-card,.motion-enabled .bottom-cta{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.motion-enabled .hero-visual{transition-delay:.12s}.motion-enabled .is-visible{opacity:1;transform:translateY(0)}
+}
+@media(max-width:760px){.site-header{gap:10px;padding-left:18px;padding-right:18px}.header-actions{gap:7px;margin-left:auto}.header-actions .header-link{display:none}.language-picker,.currency-picker{margin:0;gap:4px;font-size:9px}.language-picker select{max-width:112px;height:34px;padding:0 5px;font-size:10px}.currency-picker select{max-width:76px;height:34px;padding:0 5px;font-size:10px}}
+@media(max-width:420px){.site-header{gap:7px;padding-left:12px;padding-right:12px}.brand{gap:7px;font-size:17px;letter-spacing:-.7px}.brand-mark{width:22px;height:22px;gap:2px}.header-actions{gap:5px}.language-picker span,.currency-picker span{display:none}.language-picker select{max-width:76px}.currency-picker select{max-width:65px}.menu-toggle{width:34px;height:34px;padding:8px}}
+@media(max-width:360px){.site-header{padding-left:9px;padding-right:9px}.language-picker select{max-width:67px}.currency-picker select{max-width:59px}.brand{font-size:16px}}
