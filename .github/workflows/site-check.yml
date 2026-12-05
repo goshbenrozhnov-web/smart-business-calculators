@@ -90,7 +90,7 @@ jobs:
           const missingNames = tools.filter(([, ,name]) => !i18n.includes(JSON.stringify(name) + ":"));
           const missingDescriptions = tools.filter(([, , ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
           const missingFields = fields.filter(label => !i18n.includes(JSON.stringify(label) + ":"));
-          const landingPages = tools.map(([id]) => readFileSync("calculators/" + id + ".html", "utf8"));
+          const landingPages = tools.map(([,id]) => readFileSync("calculators/" + id + ".html", "utf8"));
           const checks = [
             ["Russian dictionary covers every calculator name", tools.length === 51 && missingNames.length === 0],
             ["Russian dictionary covers every calculator description", missingDescriptions.length === 0],
