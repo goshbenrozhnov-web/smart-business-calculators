@@ -1,5 +1,21 @@
 /* Shared SmartCalc Hub localization: interface, Russian calculator guidance, guides and site pages. */
 (()=>{"use strict";
+/* Yandex Autoplacement: shared loader for all pages using this localization bundle. */
+if (typeof document !== "undefined" && document.head) {
+  const yandexAds = [
+    { src: "https://yandex.ru/ads/system/context.js" },
+    { src: "https://yandex.ru/ads/system/ap-loader.js", pageId: "20592104" }
+  ];
+  for (const item of yandexAds) {
+    if (document.querySelector('script[src="' + item.src + '"]')) continue;
+    const script = document.createElement("script");
+    script.src = item.src;
+    script.async = true;
+    if (item.pageId) script.dataset.pageId = item.pageId;
+    document.head.appendChild(script);
+  }
+}
+
 const languageCaption={en:"Language",es:"Idioma","zh-CN":"语言",hi:"भाषा",ar:"اللغة",fr:"Langue",bn:"ভাষা",pt:"Idioma",id:"Bahasa",ur:"زبان",ru:"Язык"};const currencyCaption={en:"Currency",es:"Moneda","zh-CN":"货币",hi:"मुद्रा",ar:"العملة",fr:"Devise",bn:"মুদ্রা",pt:"Moeda",id:"Mata uang",ur:"کرنسی",ru:"Валюта отображения"};
 const packs={
 en:{label:"English",locale:"en-US",dir:"ltr",map:{}},
