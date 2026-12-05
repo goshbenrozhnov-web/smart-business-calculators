@@ -92,7 +92,7 @@ selling:[["cost","Total unit cost","number",24],["margin","Target profit margin"
 fee:[["price","Sale price","number",80],["rate","Platform fee","number",12,"%"],["fixed","Fixed transaction fee","number",0.3]],
 shipping:[["base","Base shipping cost","number",6],["handling","Handling cost","number",1.5],["surcharge","Additional surcharge","number",0]],
 eprofit:[["price","Selling price","number",65],["cost","Product cost","number",22],["fee","Platform fee","number",8,"%"],["shipping","Shipping cost","number",5],["other","Other costs","number",2]],
-vat:[["price","Price (including or excluding VAT)","number",100],["rate","VAT rate","number",20,"%"]],
+vat:[["price","Price before VAT","number",100],["rate","VAT rate","number",20,"%"]],
 productcost:[["materials","Materials per unit","number",8],["labor","Labor per unit","number",4],["overhead","Overhead per unit","number",2]],
 bundle:[["unit","Individual item price","number",25],["quantity","Items in bundle","number",3],["discount","Bundle discount","number",10,"%"]],
 percentage:[["value","Base number","number",250],["rate","Percentage","number",15,"%"]],
