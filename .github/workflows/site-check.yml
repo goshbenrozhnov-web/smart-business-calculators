@@ -28,7 +28,7 @@ jobs:
           const sitemap = readFileSync('sitemap.xml', 'utf8');
           const robots = readFileSync('robots.txt', 'utf8');
           const ids = [...app.matchAll(/\{id:"([^"]+)",name:"/g)].map(m => m[1]);
-          const links = [...html.matchAll(/href="calculators\/([a-z0-9-]+)\.html"/g)].map(m => m[1]);
+          const links = [...html.matchAll(/href="calculators\/([a-z0-9-]+)\.html"/g)].map(m => m[1]).filter(id => id !== "index");
           const languages = (i18n.match(/label:"/g) || []).length;
           const checks = [
             ['51 unique calculator definitions', ids.length === 51 && new Set(ids).size === 51],
