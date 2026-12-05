@@ -27,7 +27,7 @@ The site is served from the repository root. New commits to `main` should trigge
 The contact form currently uses Netlify Forms. Cloudflare Pages does not process Netlify Forms submissions. Before relying on the contact form after migration, connect it to a Cloudflare Worker/API endpoint or another form service and test delivery.
 
 ## Domain change
-The current canonical URLs and sitemap use `https://smartcalc-hub-tools.netlify.app`. When connecting a custom domain, update canonical links, `robots.txt`, `sitemap.xml` and this README to use the new HTTPS domain.
+The current canonical URLs and sitemap use `https://smart-business-calculators.relaxdev.ru`. When connecting a custom domain, update canonical links, `robots.txt`, `sitemap.xml` and this README to use the new HTTPS domain.
 
 ## Before monetization
 1. Add the real operator/business identity and a monitored privacy contact channel where required.
