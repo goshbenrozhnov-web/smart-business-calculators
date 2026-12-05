@@ -65,7 +65,7 @@ jobs:
             ["51 unique calculator definitions", ids.length === 51 && new Set(ids).size === 51],
             ["all calculator landing pages exist", ids.every(id => existsSync("calculators/" + id + ".html"))],
             ["51 static homepage calculator links", links.length === 51 && new Set(links).size === 51],
-            ["10 language choices", languages === 10],
+            ["11 language choices", languages === 11],
             ["responsive stylesheet is present", css.includes(":root{") && css.includes("@media(max-width:760px)") && !css.startsWith("[object Object]")],
             ["Netlify contact form is static and marked for detection", contact.includes("data-netlify=\"true\"") && contact.includes("name=\"contact\"") && contact.includes("name=\"form-name\"")],
             ["Netlify spam honeypot exists", contact.includes("netlify-honeypot=\"bot-field\"") && contact.includes("name=\"bot-field\"")],
