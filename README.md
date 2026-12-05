@@ -51,3 +51,6 @@ Tools use simplified assumptions and provide informational estimates. Tax, payro
 - `_headers`, `robots.txt`, `sitemap.xml` — deployment and SEO
 
 No open-source license is included. All rights reserved by the project owner unless a separate license is published.
+
+
+Cloudflare Pages project: `smartcalc-hub` (production branch: `main`).
