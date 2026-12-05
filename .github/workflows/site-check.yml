@@ -87,8 +87,8 @@ jobs:
           const css = readFileSync("styles.css", "utf8");
           const tools = [...app.matchAll(/\{id:"([^"]+)",name:"([^"]+)",category:"[^"]+",icon:"[^"]+",desc:"([^"]+)"/g)];
           const fields = [...new Set([...app.matchAll(/\["[^"]+","([^"]+)","(?:number|text)"/g)].map(m => m[1]))];
-          const missingNames = tools.filter(([,name]) => !i18n.includes(JSON.stringify(name) + ":"));
-          const missingDescriptions = tools.filter(([, ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
+          const missingNames = tools.filter(([, ,name]) => !i18n.includes(JSON.stringify(name) + ":"));
+          const missingDescriptions = tools.filter(([, , ,desc]) => !i18n.includes(JSON.stringify(desc) + ":"));
           const missingFields = fields.filter(label => !i18n.includes(JSON.stringify(label) + ":"));
           const checks = [
             ["Russian dictionary covers every calculator name", tools.length === 51 && missingNames.length === 0],
