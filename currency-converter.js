@@ -17,7 +17,7 @@ function populate(select){
   currencies.forEach(([code,name])=>{
     const option=document.createElement("option");
     option.value=code;
-    option.textContent=code+" · "+(symbols[code]||"")+" — "+name;
+    let localizedName=name;try{localizedName=new Intl.DisplayNames([locale()],{type:"currency"}).of(code)||name}catch(_){}option.textContent=code+" · "+(symbols[code]||"")+" — "+localizedName;
     select.appendChild(option);
   });
 }
@@ -118,6 +118,7 @@ copyBtn.addEventListener("click",async()=>{
   catch(_){setStatus(t("Copy failed. Select the result to copy it."),"error")}
 });
 window.addEventListener("smartcalc:languagechange",()=>{
+  const selectedFrom=fromEl.value,selectedTo=toEl.value;populate(fromEl);populate(toEl);fromEl.value=selectedFrom;toEl.value=selectedTo;
   if(Number.isFinite(currentRate))updateOutput();
   if(currentDate)dateLine.textContent=t("Reference rate as of")+" "+formatDate(currentDate);
 });
