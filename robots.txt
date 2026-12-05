@@ -1,5 +1,8 @@
+User-agent: Yandex
+Allow: /
+
 User-agent: YandexDirect
-Disallow:
+Allow: /
 
 User-agent: *
 Allow: /
