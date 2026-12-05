@@ -1,0 +1,49 @@
+name: Validate SmartCalc Hub
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check i18n.js
+      - name: Validate catalogue, languages, SEO and contact form
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          const app = readFileSync('app.js', 'utf8');
+          const i18n = readFileSync('i18n.js', 'utf8');
+          const html = readFileSync('index.html', 'utf8');
+          const css = readFileSync('styles.css', 'utf8');
+          const contact = readFileSync('contact.html', 'utf8');
+          const sitemap = readFileSync('sitemap.xml', 'utf8');
+          const robots = readFileSync('robots.txt', 'utf8');
+          const ids = [...app.matchAll(/\{id:"([^"]+)",name:"/g)].map(m => m[1]);
+          const links = [...html.matchAll(/href="calculators\/([a-z0-9-]+)\.html"/g)].map(m => m[1]);
+          const languages = (i18n.match(/label:"/g) || []).length;
+          const checks = [
+            ['51 unique calculator definitions', ids.length === 51 && new Set(ids).size === 51],
+            ['all calculator landing pages exist', ids.every(id => existsSync(`calculators/${id}.html`))],
+            ['51 static homepage calculator links', links.length === 51 && new Set(links).size === 51],
+            ['10 language choices', languages === 10],
+            ['responsive stylesheet is present', css.includes(':root{') && css.includes('@media(max-width:760px)') && !css.startsWith('[object Object]')],
+            ['Netlify contact form is static and marked for detection', contact.includes('data-netlify="true"') && contact.includes('name="contact"') && contact.includes('name="form-name"')],
+            ['Netlify spam honeypot exists', contact.includes('netlify-honeypot="bot-field"') && contact.includes('name="bot-field"')],
+            ['sitemap includes all 61 expected URLs', (sitemap.match(/<url>/g) || []).length === 61],
+            ['robots.txt references sitemap', robots.includes('/sitemap.xml')],
+            ['calculator deep links and edge-case guards exist', app.includes('deepLink=location.hash') && app.includes('Payment too low') && app.includes('Not defined')]
+          ];
+          for (const [name, ok] of checks) {
+            console.log(`${ok ? 'PASS' : 'FAIL'} — ${name}`);
+          }
+          if (checks.some(([, ok]) => !ok)) process.exit(1);
+          NODE
