@@ -1,6 +1,7 @@
 /* Shared SmartCalc Hub localization: interface, Russian calculator guidance, guides and site pages. */
 (()=>{"use strict";
 /* Yandex Autoplacement: shared loader for all pages using this localization bundle. */
+if (typeof window !== "undefined") window.yaContextCb = window.yaContextCb || [];
 if (typeof document !== "undefined" && document.head) {
   const yandexAds = [
     { src: "https://yandex.ru/ads/system/context.js" },
