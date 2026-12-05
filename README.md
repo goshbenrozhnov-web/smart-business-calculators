@@ -8,8 +8,8 @@ Responsive, static-first site for finance, business, salary and e-commerce calcu
 - 51 interactive calculators across four categories and 51 crawlable calculator landing pages.
 - Static links to all tools in homepage HTML, so the catalogue remains discoverable without JavaScript.
 - Search, category browsing, recently used tools, calculation breakdowns and copyable results.
-- Core interface language choices: English, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu. Long-form calculator articles remain English in this release.
-- Locale-aware number and currency formatting. Changing display currency changes formatting only; it does not convert FX rates.
+- Core interface language choices: English, Russian, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu. Long-form calculator articles remain English in this release.
+- Locale-aware number, currency and date formatting. The first visit can follow the browser language (or a site-wide default can be set in `i18n.js`); a visitor's manual choice is remembered on that device. Changing display currency changes formatting only; it does not convert FX rates.
 - Netlify Forms contact page, About, Privacy, Terms, sitemap, robots.txt and basic security headers.
 
 ## Netlify deployment
@@ -33,7 +33,7 @@ Tools use simplified assumptions and provide informational estimates. Tax, payro
 ## Structure
 - `index.html` — homepage and interactive calculator experience
 - `app.js` — calculator catalogue, inputs and formulas
-- `i18n.js` — interface translations and language selector
+- `i18n.js` — interface translations, browser-language detection, date/number/currency formatting and language selector
 - `styles.css` — visual system and responsive layout
 - `calculators/` — calculator landing pages and directory
 - `guides/` — educational articles
