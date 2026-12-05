@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Convert currencies with current reference exchange rates. Free online currency converter for popular world currencies.">
+  <meta property="og:title" content="Currency Converter | SmartCalc Hub">
+  <meta property="og:description" content="Convert currencies using current reference exchange rates.">
+  <meta property="og:type" content="website">
+  <title>Currency Converter | SmartCalc Hub</title>
+  <link rel="canonical" href="https://smartcalc-hub-tools.netlify.app/currency-converter.html">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="i18n.js"></script>
+  <script defer src="currency-converter.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SmartCalc Hub home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>smartcalc<span class="brand-light">hub</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html#calculators">Calculators</a>
+      <a href="calculators/index.html">All tools</a>
+      <a href="guides/index.html">Guides</a>
+    </nav>
+    <div class="header-actions"><a class="header-link" href="index.html#calculators">Explore tools ↗</a></div>
+  </header>
+  <main class="converter-page">
+    <a class="converter-back" href="index.html#calculators">← All calculators</a>
+    <div class="converter-intro">
+      <span class="eyebrow dark-eyebrow">FINANCE · FREE ONLINE TOOL</span>
+      <h1>Currency Converter</h1>
+      <p>Convert between popular currencies using current reference exchange rates. Choose the currencies, enter an amount and see the converted value.</p>
+    </div>
+    <section class="converter-card" aria-labelledby="converter-title">
+      <div class="converter-card-top">
+        <div><span class="converter-kicker">LIVE REFERENCE RATES</span><h2 id="converter-title">Convert currencies</h2></div>
+        <span class="converter-symbol" aria-hidden="true">⇄</span>
+      </div>
+      <div class="converter-controls">
+        <div class="converter-field converter-amount">
+          <label for="converterAmount">Amount</label>
+          <input id="converterAmount" name="amount" type="number" min="0" step="any" inputmode="decimal" value="100" autocomplete="off">
+        </div>
+        <div class="converter-pair">
+          <div class="converter-field">
+            <label for="currencyFrom">From</label>
+            <select id="currencyFrom" name="from"></select>
+          </div>
+          <button id="swapCurrencies" class="converter-swap" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+          <div class="converter-field">
+            <label for="currencyTo">To</label>
+            <select id="currencyTo" name="to"></select>
+          </div>
+        </div>
+      </div>
+      <div class="converter-result" aria-live="polite" aria-atomic="true">
+        <div class="converter-result-label">Converted amount</div>
+        <output id="convertedAmount" class="converter-result-value">—</output>
+        <div id="rateLine" class="converter-rate-line">Exchange rate will appear here.</div>
+      </div>
+      <div class="converter-actions">
+        <button id="refreshRate" class="button button-primary" type="button">Update rate <span>↻</span></button>
+        <button id="copyConversion" class="button button-outline" type="button" disabled>Copy result</button>
+      </div>
+      <div class="converter-meta">
+        <span id="rateDate">Reference rate as of —</span>
+        <span id="converterStatus" role="status">Loading exchange rate…</span>
+      </div>
+      <p class="converter-disclaimer">This is a reference rate, not necessarily the rate offered by your bank or payment provider. Actual transaction rates may include spreads and fees.</p>
+      <p class="converter-source">Rate provided by <a href="https://www.frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>.</p>
+    </section>
+    <section class="converter-help">
+      <h2>About currency conversion</h2>
+      <p>Rates are reference market data and can change on business days. The displayed rate may differ from the rate applied by a bank, card network, money-transfer service or exchange office.</p>
+      <p>The currency selector in the other SmartCalc Hub calculators changes the way amounts are displayed. It does not convert the underlying values. Use this converter when you need an actual exchange-rate calculation.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© <span id="year"></span> SmartCalc Hub</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Home ↑</a></div>
+  </footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
