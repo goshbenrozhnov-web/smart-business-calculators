@@ -121,3 +121,33 @@ jobs:
           for (const [name, ok] of checks) console.log((ok ? "PASS" : "FAIL") + " — " + name);
           if (checks.some(([, ok]) => !ok)) process.exit(1);
           NODE
+
+      - name: Verify Yandex advertising integration
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, readdirSync } from "node:fs";
+          import { join } from "node:path";
+          function htmlFiles(dir = ".") {
+            return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+              const path = join(dir, entry.name);
+              if (entry.isDirectory()) return entry.name === ".git" ? [] : htmlFiles(path);
+              return entry.isFile() && path.endsWith(".html") ? [path] : [];
+            });
+          }
+          const pages = htmlFiles();
+          const i18n = readFileSync("i18n.js", "utf8");
+          const privacy = readFileSync("privacy.html", "utf8");
+          const scriptConfigured = i18n.includes("https://yandex.ru/ads/system/context.js")
+            && i18n.includes("https://yandex.ru/ads/system/ap-loader.js")
+            && i18n.includes('pageId: "20592104"')
+            && i18n.includes("document.head.appendChild(script)");
+          const missingLocalization = pages.filter(path => {
+            const html = readFileSync(path, "utf8");
+            return !/src=["'][^"']*i18n\.js["']/.test(html);
+          });
+          const privacyDisclosed = privacy.includes("Yandex Advertising Network") && privacy.includes("20592104");
+          console.log((scriptConfigured ? "PASS" : "FAIL") + " — Yandex context and Autoplacement scripts configured");
+          console.log((pages.length > 0 && missingLocalization.length === 0 ? "PASS" : "FAIL") + " — shared ad/localization loader is included on all " + pages.length + " HTML pages");
+          console.log((privacyDisclosed ? "PASS" : "FAIL") + " — privacy policy discloses Yandex advertising");
+          if (!scriptConfigured || pages.length === 0 || missingLocalization.length || !privacyDisclosed) process.exit(1);
+          NODE
