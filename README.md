@@ -6,8 +6,8 @@ A responsive static website for free finance, business, salary and e-commerce ca
 
 ## Included
 - 51 interactive calculators across four categories
-- Search, popular tools, category browsing and responsive calculator dialogs
-- Client-side calculations, breakdowns and copyable results
+- Search, popular tools, category browsing, recently used tools and responsive calculator dialogs
+- Client-side calculations, breakdowns, copyable results and selectable display currency (no FX conversion)
 - About, contact, privacy and terms pages
 - Three educational guides with direct calculator links
 - Mobile navigation, keyboard shortcut (Ctrl/Cmd + K), reduced-motion support and accessible labels
