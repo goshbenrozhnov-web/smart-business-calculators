@@ -2,39 +2,45 @@
 
 **Smart tools. Better decisions.**
 
-Responsive, static-first site for finance, business, salary and e-commerce calculators.
+Responsive, static-first website for finance, business, salary and e-commerce calculators.
 
 ## Included
-- 52 interactive tools: 51 formula-based calculators across four categories plus a dedicated currency converter; all 51 formula calculators have crawlable landing pages.
-- Static links to all tools in homepage HTML, so the catalogue remains discoverable without JavaScript.
+- 52 interactive tools: 51 formula-based calculators across four categories plus a dedicated currency converter.
+- Crawlable landing pages for all 51 formula calculators.
+- Static homepage links so the calculator catalogue remains discoverable without JavaScript.
 - Search, category browsing, recently used tools, calculation breakdowns and copyable results.
-- 11 language choices: English, Russian, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu. Russian translations cover the main interface, calculator landing-page instructions and formulas, guides, About, Contact, Privacy and Terms. The other non-English packs currently focus on core interface and calculator controls.
-- Locale-aware number, currency and date formatting. Visitors can choose from 25 display currencies, including RUB, USD, EUR, GBP, CNY and INR; the preference is remembered on that device. In the formula calculators, this selector changes display formatting only and does not convert the underlying amounts.
-- Dedicated currency converter using Frankfurter reference exchange rates for the same set of 25 popular currencies. Rates are retrieved on demand, cached for 15 minutes per browser session and shown with their reference date. Bank and payment-provider rates may differ. The first visit can follow the browser language (or a site-wide default can be set by changing the `DEFAULT_LANGUAGE` constant in `i18n.js` to `auto` or any supported language code); a visitor's manual choice is remembered on that device.
-- Contact page, About, Privacy, Terms, sitemap, robots.txt and basic security headers.
+- 11 interface languages: English, Russian, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian and Urdu.
+- Locale-aware number, currency and date formatting, with 25 display currencies.
+- Currency converter using Frankfurter reference exchange rates, with a 15-minute browser-session cache and a reference date.
+- About, Contact, Privacy and Terms pages, sitemap, robots.txt and a basic security-header configuration file.
 
-## Cloudflare Pages deployment
-The site is static HTML, CSS and JavaScript. Connect the GitHub repository and use:
-- Production branch: `main`
-- Framework preset: `None`
-- Build command: leave blank
-- Build output directory: `.`
-- Root directory: `/`
+## Hosting and deployment
+This project is intended to be published through **RelaxDev**. It is a static HTML, CSS and JavaScript site; there is no required build step or server-side application.
 
-The site is served from the repository root. New commits to `main` should trigger production deployments.
+Use the RelaxDev site's own deployment instructions and connect or upload the repository's static site files as supported by the hosting panel. The website root is the repository root. The public canonical domain currently configured in the source is:
 
-## Contact form note
-The contact form currently uses Netlify Forms. Cloudflare Pages does not process Netlify Forms submissions. Before relying on the contact form after migration, connect it to a Cloudflare Worker/API endpoint or another form service and test delivery.
+`https://smart-business-calculators.relaxdev.ru/`
 
-## Domain change
-The current canonical URLs and sitemap use `https://smart-business-calculators.relaxdev.ru`. When connecting a custom domain, update canonical links, `robots.txt`, `sitemap.xml` and this README to use the new HTTPS domain.
+Do not configure Netlify or Cloudflare Pages for this project. Do not add hosting-specific deployment files for another provider. Confirm the production branch, document root and custom-domain mapping in RelaxDev before publishing.
 
-## Before monetization
-1. Add the real operator/business identity and a monitored privacy contact channel where required.
-2. Review the Privacy Policy and Terms for the operator's country, target markets and actual hosting settings.
-3. Configure consent management before activating analytics or personalized advertising where required.
-4. Review translations in target markets and extend localized editorial content for the other 9 non-English language packs.
-5. Apply to an advertising network only after the site is ready. Approval and revenue are not guaranteed.
+## Contact page
+The contact page currently displays a notice that submissions are unavailable. No form provider or server-side submission endpoint is configured. Before enabling feedback collection, connect and test a form endpoint that is supported by the chosen RelaxDev setup, then update the Contact page and Privacy Policy to describe the actual data flow.
+
+## Domain changes
+If the public domain changes, update canonical links, Open Graph URLs, structured data, `robots.txt`, `sitemap.xml` and the Yandex Webmaster verification method to match the final domain. Keep one verified primary domain and avoid submitting an obsolete hosting-provider subdomain for indexing.
+
+## Analytics and advertising
+The shared localization bundle loads Yandex.Metrika (counter ID `114902439`) and Yandex Advertising Network automatic placement (publisher page ID `20595230`). The homepage also contains an ad placement slot. The Privacy Policy describes these integrations. Review consent requirements and regional rules before enabling analytics or personalized advertising for visitors.
+
+The `ads.txt` file contains the current publisher and reseller declarations. Keep it aligned with the advertising accounts actually authorized for the site.
+
+## Before commercial launch
+1. Add the site operator's legal identity and a monitored privacy contact channel.
+2. Review the Privacy Policy and Terms for the operator's country and target markets.
+3. Configure consent management where required before analytics or advertising technologies run.
+4. Test all calculator formulas and exchange-rate failure states on the production domain.
+5. Verify Yandex ownership on the final RelaxDev domain and submit the matching sitemap.
+6. Confirm the hosting provider's cache, custom-domain, HTTPS and security-header behavior.
 
 ## Calculation scope
 Tools use simplified assumptions and provide informational estimates. Tax, payroll, VAT, mortgage, loan and investment rules vary by jurisdiction. Results are not financial, tax, legal, accounting or investment advice.
@@ -43,14 +49,12 @@ Tools use simplified assumptions and provide informational estimates. Tax, payro
 - `index.html` — homepage and interactive calculator experience
 - `app.js` — calculator catalogue, inputs and formulas
 - `currency-converter.html` / `currency-converter.js` — reference-rate currency converter
-- `i18n.js` — interface translations, browser-language detection, date/number/currency formatting and language selector
+- `i18n.js` — interface translations, language selector and Yandex integrations
 - `styles.css` — visual system and responsive layout
 - `calculators/` — calculator landing pages and directory
 - `guides/` — educational articles
-- `contact.html` / `contact-success.html` — contact form flow (requires a non-Netlify handler on Cloudflare)
-- `_headers`, `robots.txt`, `sitemap.xml` — deployment and SEO
+- `contact.html` — contact information and current form-availability notice
+- `_headers` — host-specific header rules; only effective if the hosting platform supports this convention
+- `robots.txt`, `sitemap.xml`, `ads.txt` — crawler and advertising metadata
 
 No open-source license is included. All rights reserved by the project owner unless a separate license is published.
-
-
-Cloudflare Pages project: `smartcalc-hub` (production branch: `main`).
