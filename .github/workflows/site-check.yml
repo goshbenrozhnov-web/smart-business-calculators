@@ -142,7 +142,7 @@ jobs:
             && i18n.includes('pageId: "20595230"')
             && i18n.includes("document.head.appendChild(script)");
           const missingLocalization = pages.filter(path => {
-            if (/^yandex_[a-f0-9]+\\.html$/i.test(path)) return false;
+            if (/^yandex_[a-f0-9]+\.html$/i.test(path)) return false;
             const html = readFileSync(path, "utf8");
             return !/src=["'][^"']*i18n\.js["']/.test(html);
           });
