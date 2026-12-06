@@ -15,13 +15,19 @@ Responsive, static-first website for finance, business, salary and e-commerce ca
 - About, Contact, Privacy and Terms pages, sitemap, robots.txt and a basic security-header configuration file.
 
 ## Hosting and deployment
-This project is intended to be published through **RelaxDev**. It is a static HTML, CSS and JavaScript site; there is no required build step or server-side application.
+The only target hosting platform for this project is **RelaxDev**. This is a multi-file static HTML/CSS/JavaScript site with calculator pages and shared assets; do not upload only `index.html`, because that would omit the rest of the site.
 
-Use the RelaxDev site's own deployment instructions and connect or upload the repository's static site files as supported by the hosting panel. The website root is the repository root. The public canonical domain currently configured in the source is:
+Recommended RelaxDev setup:
+1. Connect the GitHub account in the RelaxDev profile.
+2. Create a project and select repository `goshbenrozhnov-web/smart-business-calculators`.
+3. Select production branch `main`.
+4. Leave stack detection enabled. The project should be detected as static HTML; if the panel asks for manual settings, choose HTML with no build command and the repository root as the site directory.
+5. Deploy from the RelaxDev panel. After Git is connected, pushes to the configured branch should trigger new deployments.
+6. Check the deployment log and open the HTTPS project domain.
 
-`https://smart-business-calculators.relaxdev.ru/`
+The canonical domain currently configured in the source is `https://smart-business-calculators.relaxdev.ru/`. Keep the project name/domain aligned with this address, or update all canonical tags, Open Graph URLs, `robots.txt` and `sitemap.xml` together if the RelaxDev domain changes.
 
-Do not configure Netlify or Cloudflare Pages for this project. Do not add hosting-specific deployment files for another provider. Confirm the production branch, document root and custom-domain mapping in RelaxDev before publishing.
+Do not configure Netlify or Cloudflare Pages for this project. Do not add deployment files for another provider. The GitHub repository contains source code and tests; it does not prove that the RelaxDev project is currently connected or deployed.
 
 ## Contact page
 The contact page currently displays a notice that submissions are unavailable. No form provider or server-side submission endpoint is configured. Before enabling feedback collection, connect and test a form endpoint that is supported by the chosen RelaxDev setup, then update the Contact page and Privacy Policy to describe the actual data flow.
