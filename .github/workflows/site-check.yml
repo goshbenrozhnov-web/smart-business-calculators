@@ -71,8 +71,8 @@ jobs:
             });
           }
           const indexablePages = allHtml().filter(path => {
-            if (/^yandex_[a-f0-9]+\\.html$/i.test(path)) return false;
-            return !/<meta\\s+name=["']robots["']\\s+content=["']noindex/i.test(readFileSync(path, "utf8"));
+            if (path.startsWith("yandex_") && path.endsWith(".html")) return false;
+            return !readFileSync(path, "utf8").includes('<meta name="robots" content="noindex');
           });
           const canonicalUrl = path => {
             if (path === "index.html") return "https://smart-business-calculators.relaxdev.ru/";
@@ -82,10 +82,10 @@ jobs:
           };
           const canonicalErrors = indexablePages.filter(path => {
             const page = readFileSync(path, "utf8");
-            const match = page.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i);
+            const match = page.match(/<link rel="canonical" href="([^"]+)"/i);
             return !match || match[1] !== canonicalUrl(path);
           });
-          const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m => m[1]));
+          const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m => m[1]));
           const expectedSitemapUrls = new Set(indexablePages.map(canonicalUrl));
           const sitemapMatchesCanonicals = sitemapUrls.size === expectedSitemapUrls.size
             && [...expectedSitemapUrls].every(url => sitemapUrls.has(url));
