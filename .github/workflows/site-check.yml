@@ -104,7 +104,7 @@ jobs:
             ["Currency reference rates are cached for 15 minutes", converterScript.includes("const CACHE_TTL=15*60*1000") && converterScript.includes("sessionStorage")],
             ["Currency converter validates responses and handles failures", converterScript.includes("if(!response.ok)") && converterScript.includes("Could not load the exchange rate")],
             ["Currency converter shows reference date and bank-rate disclaimer", converterScript.includes("currentDate") && converterPage.includes("Actual transaction rates may include spreads and fees")],
-            ["Russian localization includes guides and site pages", ["Profit Margin vs. Markup | SmartCalc Hub","Compound Interest Explained | SmartCalc Hub","How to Find Your Break-Even Point | SmartCalc Hub","Privacy","Terms","Privacy"].every(value => i18n.includes(JSON.stringify(value) + ":"))],
+            ["Russian localization includes guides and site pages", ["Profit Margin vs. Markup | SmartCalc Hub","Compound Interest Explained | SmartCalc Hub","How to Find Your Break-Even Point | SmartCalc Hub","Privacy","Terms"].every(value => i18n.includes(JSON.stringify(value) + ":"))],
             ["Phrase-based localization handles composite text and dynamic CTAs", i18n.includes("function replaceMappedText(source,key,value)") && i18n.includes("Open the interactive (.+?) and adjust the inputs")],
             ["Display-currency selector explicitly states it does not convert amounts", i18n.includes("Display only; amounts are not converted.") && i18n.includes("Валюта отображения")],
             ["Dynamic calculator cards and forms use translations", app.includes("t(c.name)") && app.includes("lab.textContent=t(label)") && app.includes("t(result.caption)")],
@@ -142,6 +142,7 @@ jobs:
             && i18n.includes('pageId: "20595230"')
             && i18n.includes("document.head.appendChild(script)");
           const missingLocalization = pages.filter(path => {
+            if (/^yandex_[a-f0-9]+\\.html$/i.test(path)) return false;
             const html = readFileSync(path, "utf8");
             return !/src=["'][^"']*i18n\.js["']/.test(html);
           });
