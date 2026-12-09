@@ -23,7 +23,7 @@ if (typeof window !== "undefined") window.yaContextCb = window.yaContextCb || []
 if (typeof document !== "undefined" && document.head) {
   const yandexAds = [
     { src: "https://yandex.ru/ads/system/context.js" },
-    { src: "https://yandex.ru/ads/system/ap-loader.js", pageId: "20595230" }
+    { src: "https://yandex.ru/ads/system/ap-loader.js", pageId: "20621989" }
   ];
   for (const item of yandexAds) {
     if (document.querySelector('script[src="' + item.src + '"]')) continue;
